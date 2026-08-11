@@ -4,9 +4,10 @@ Each subdirectory is one platform's decode+render shell, implementing the contra
 
 ## macOS (`platform/macos/`)
 
-- `CoreBridge.swift` — wraps the C ABI; owns the core handle; dispatches state to main thread.
 - `WallpaperWindow.swift` — borderless `NSWindow` at the desktop level, hosts an `AVPlayerLayer`.
 - `WallpaperRenderer.swift` — `apply(state)`: ensures window, (re)loads on source change, resume/pause otherwise.
+
+> `CoreBridge.swift` (the Swift FFI binding / state dispatch) lives in `api/macos/` — the interface layer, not here.
 
 ## Status
 

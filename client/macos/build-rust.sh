@@ -9,10 +9,10 @@ set -euo pipefail
 # rustup (~/.cargo/bin), Homebrew Intel (/usr/local/bin), Homebrew ARM (/opt/homebrew/bin).
 export PATH="$HOME/.cargo/bin:/usr/local/bin:/opt/homebrew/bin:$PATH"
 
-# wallace/ui/macos/build-rust.sh  ->  root is two levels up.
+# wallace/client/macos/build-rust.sh  ->  root is two levels up.
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 CORE_DIR="$ROOT/core"
-VENDOR_DIR="$ROOT/ui/macos/vendor"
+VENDOR_DIR="$ROOT/client/macos/vendor"
 
 if ! command -v cargo >/dev/null 2>&1; then
   echo "[build-rust] ERROR: cargo not found. Install Rust: https://rustup.rs"

@@ -5,14 +5,14 @@
 .DS_Store
 
 # Xcode (xcodegen regenerates the .xcodeproj, so ignore it)
-ui/macos/build/
-ui/macos/derived/
+client/macos/build/
+client/macos/derived/
 *.xcodeproj/xcuserdata/
 *.xcworkspace/xcuserdata/
-ui/macos/wallace.xcodeproj
+client/macos/wallace.xcodeproj
 
 # staged Rust staticlib (built by build-rust.sh)
-ui/macos/vendor/
+client/macos/vendor/
 
 # test asset
 sample.mp4

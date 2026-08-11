@@ -10,7 +10,7 @@ Holds current wallpaper source + play/pause **intent**. Exposes a minimal C ABI 
 
 ## Build
 
-`cargo build --release` → `target/release/libwallace_core.a`. Staged into `ui/macos/vendor/` by `build-rust.sh`.
+`cargo build --release` → `target/release/libwallace_core.a`. Staged into `client/macos/vendor/` by `build-rust.sh`.
 
 ## Status
 
