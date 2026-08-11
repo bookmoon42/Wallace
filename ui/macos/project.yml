@@ -1,0 +1,56 @@
+# xcodegen project spec — generate the Xcode project with:
+#   brew install xcodegen && xcodegen generate
+#
+# Then open wallace.xcodeproj and Cmd+R. The preBuildScript builds the Rust
+# staticlib before Swift compile/link, staging it into ./vendor.
+
+name: wallace
+options:
+  bundleIdPrefix: app.wallace
+  deploymentTarget:
+    macOS: "13.0"
+
+settings:
+  base:
+    # Expose the Rust C ABI to Swift.
+    SWIFT_OBJC_BRIDGING_HEADER: wallace-Bridging-Header.h
+    HEADER_SEARCH_PATHS:
+      - "$(SRCROOT)/../../core"     # find wallace_core.h
+      - "$(SRCROOT)/vendor"         # (header also staged here as a fallback)
+    LIBRARY_SEARCH_PATHS:
+      - "$(SRCROOT)/vendor"
+    OTHER_LDFLAGS:
+      - "-lwallace_core"
+      - "-lc++"
+
+targets:
+  wallace:
+    type: application
+    platform: macOS
+    sources:
+      - path: .                       # ui/macos (main, AppDelegate, plist, bridge header)
+        excludes:
+          - "build-rust.sh"
+          - "project.yml"
+          - "wallace.xcodeproj"
+          - "vendor"
+      - path: ../../platform/macos    # render layer (Swift, same target so it sees the bridge header)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.wallace
+        INFOPLIST_FILE: Info.plist
+        # arm64-only for M1 (matches the Rust staticlib target).
+        ARCHS: arm64
+        # The build-rust.sh script phase needs to run cargo (outside the
+        # project) and write into ./vendor — both blocked by Xcode's default
+        # User Script Sandboxing (ENABLE_USER_SCRIPT_SANDBOXING=YES), which
+        # surfaces as "Operation not permitted" on the script. Turn it off.
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    preBuildScripts:
+      # Use $SRCROOT (env var Xcode exports to script phases), NOT $(SRCROOT):
+      # this Xcode doesn't expand build-setting syntax inside shellScript bodies,
+      # so $(SRCROOT) would be run by the shell as command substitution and fail.
+      - script: sh "$SRCROOT/build-rust.sh"
+        name: Build Rust Core
+    dependencies:
+      - sdk: libc++.tbd

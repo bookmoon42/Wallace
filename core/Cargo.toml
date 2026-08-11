@@ -1,0 +1,8 @@
+[package]
+name = "wallace-core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "wallace_core"          # produces libwallace_core.a
+crate-type = ["staticlib"]
