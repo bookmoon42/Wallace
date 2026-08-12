@@ -17,6 +17,10 @@ final class PlayerView: NSView {
         super.init(frame: frame)
         wantsLayer = true
         layer?.addSublayer(playerLayer)
+        // Fill the screen, preserving aspect ratio by cropping edges (wallpaper
+        // should cover the full screen; letterboxing leaves visible black bars).
+        // C3 will make this user-selectable (fit / fill / stretch).
+        playerLayer.videoGravity = .resizeAspectFill
         // Size the layer NOW (to bounds) so a player attached before the first
         // layout pass never renders into a zero-size surface (which was
         // triggering a startup VRP -12852 render-pipeline error).

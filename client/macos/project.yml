@@ -35,7 +35,7 @@ targets:
           - "wallace.xcodeproj"
           - "vendor"
       - path: ../../api/macos         # interface layer (CoreBridge — Swift FFI binding)
-      - path: ../../platform/macos    # render layer (WallpaperRenderer, WallpaperWindow)
+      - path: ../../platform/macos    # render layer (WallpaperRenderer, WallpaperWindow, VisibilityMonitor)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.wallace

@@ -2,7 +2,7 @@
 
 Cross-platform live wallpaper product. Layered & decoupled: one Rust core, per-platform native render shells behind a minimal C ABI. **macOS first.**
 
-> **Status: M1 (single-screen spine) done & verified.** Next: M2 — multi-monitor + visibility-pause (in `platform/macos`).
+> **Status: M1 (single-screen spine) done & verified. M2 (multi-monitor + visibility-pause) implemented, pending verification.**
 
 ## Layout
 
@@ -35,7 +35,20 @@ Rust core builds automatically via the `build-rust.sh` preBuild script. Test ass
 
 ## Roadmap
 
-- **M2 (next)** — `platform/macos`: multi-monitor (one window per `NSScreen` + rebuild on `didChangeScreenParameters`) + visibility-pause (pause when desktop not visible).
+Two parallel tracks — functional spine (core/platform) and client (product/interaction). The `api/` seam lets them move independently; either track can advance without blocking the other, syncing only at the operation interface.
+
+### Functional spine
+
+- **M2 (implemented, pending verification)** — `platform/macos`: multi-monitor (one window per `NSScreen` + rebuild on `didChangeScreenParameters`) + visibility-pause (pause when desktop not visible).
 - **M3** — `core/`: wallpaper catalog (local index + CDN metadata), LRU cache. New catalog ops land in `api/`.
 - **M4** — distribution: `.dmg` + Developer ID + notarization + Sparkle auto-update.
 - **M5** — second platform (Windows: WorkerW + MediaFoundation).
+
+### Client & interaction
+
+Form factor: **menu-bar agent (`LSUIElement`, no Dock icon) + on-demand settings window.** The menu bar stays the always-available entry point (pick wallpaper, play/pause, status); a separate window opens for browsing and configuration. A wallpaper app's resting state is background — no persistent main window.
+
+- **C1** — menu-bar client design: first-run onboarding (how to pick a wallpaper), state feedback (playing/paused visible in menu + status icon), menu structure beyond the M1 minimal set.
+- **C2** — independent settings window (pairs with M3): wallpaper grid/preview, set-as-wallpaper flow. Window opened from the menu, closed when done; `LSUIElement` retained so no Dock icon.
+- **C3** — settings & preferences: playback fit/fill modes, rotation/scheduling, launch-at-login. Persisted client-side; surfaced in the settings window.
+- **C4** — distribution-ready client UX (pairs with M4): onboarding flow, about window, Sparkle auto-update surface.
