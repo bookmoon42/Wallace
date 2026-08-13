@@ -14,4 +14,4 @@ Each subdirectory is one platform's decode+render shell, implementing the contra
 
 M1: single window on `NSScreen.main`, plain `AVPlayer` + manual seek-to-zero loop. Desktop-level window placement validated (video renders behind icons, icons clickable, follows Spaces).
 
-M2: multi-monitor (one `WallpaperWindow` per `NSScreen`, keyed by displayID, rebuilt on `didChangeScreenParametersNotification`) + visibility-pause (`VisibilityMonitor` pauses `AVPlayer.rate` locally when the desktop is hidden — globally for sleep/screensaver, per-screen for full-screen apps — without writing back to core). Implemented, pending verification.
+M2 (done & verified): multi-monitor (one `WallpaperWindow` per `NSScreen`, keyed by displayID, rebuilt on `didChangeScreenParametersNotification`) + visibility-pause (`VisibilityMonitor` pauses `AVPlayer.rate` locally when the desktop is hidden — globally for sleep/screensaver, per-screen for full-screen apps via `CGDisplayBounds` intersection — without writing back to core) + per-display selection (Displays submenu, `activeDisplayIDs` set) + video fill (`resizeAspectFill`).
