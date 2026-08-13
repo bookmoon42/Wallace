@@ -15,7 +15,7 @@ The product: form + interaction only. Calls intent ops via the `api` layer (`Cor
 cd client/macos && xcodegen generate && open wallace.xcodeproj   # Cmd+R
 ```
 
-## macOS — Tauri desktop client (`client/tauri/`)
+## macOS — Tauri desktop client (`client/macos/tauri/`)
 
 Tauri v2 + vanilla HTML/CSS/JS frontend. Neumorphic (极简/自适应/拟态) design system: soft extruded/inset elements, dual shadows, light + dark adaptive. Main interface shell only — functionality fills in with C2+.
 
@@ -25,7 +25,7 @@ Tauri v2 + vanilla HTML/CSS/JS frontend. Neumorphic (极简/自适应/拟态) de
 - `src-tauri/` — Rust backend (minimal `tauri::Builder`, no core integration yet).
 
 ```bash
-cd client/tauri && npm install && npm run dev   # opens the window
+cd client/macos/tauri && npm install && npm run dev   # opens the window
 ```
 
 ## Status / next

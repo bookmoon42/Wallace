@@ -17,7 +17,7 @@ client/macos/vendor/
 # test asset
 sample.mp4
 
-# Tauri (client/tauri)
-client/tauri/node_modules/
-client/tauri/src-tauri/target/
-client/tauri/src-tauri/gen/
+# Tauri (client/macos/tauri)
+client/macos/tauri/node_modules/
+client/macos/tauri/src-tauri/target/
+client/macos/tauri/src-tauri/gen/
