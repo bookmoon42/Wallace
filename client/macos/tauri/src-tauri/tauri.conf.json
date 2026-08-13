@@ -4,7 +4,10 @@
   "version": "0.1.0",
   "identifier": "app.wallace.tauri",
   "build": {
-    "frontendDist": "../src"
+    "devUrl": "http://localhost:1420",
+    "frontendDist": "../dist",
+    "beforeDevCommand": "npm run dev:vite",
+    "beforeBuildCommand": "npm run build:vite"
   },
   "app": {
     "windows": [

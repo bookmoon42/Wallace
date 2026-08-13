@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Neumorphic design tokens (极简/自适应/拟态).
+ * These CSS custom properties back the Tailwind theme.extend values in
+ * tailwind.config.js. Dual shadows (light + dark offset) can't be expressed
+ * as plain Tailwind utilities, so they live here as variables and are
+ * referenced via shadow-neu-* in the config.
+ *
+ * Light + dark modes are driven by prefers-color-scheme (darkMode: 'media').
+ */
+:root {
+  --neu-bg: #e0e0e0;
+  --neu-shadow-light: #ffffff;
+  --neu-shadow-dark: #b0b0b0;
+  --neu-text: #555;
+  --neu-text-muted: #999;
+  --neu-accent: #6c7aff;
+  --neu-shadow-extrude: -6px -6px 12px var(--neu-shadow-light), 6px 6px 12px var(--neu-shadow-dark);
+  --neu-shadow-extrude-sm: -4px -4px 8px var(--neu-shadow-light), 4px 4px 8px var(--neu-shadow-dark);
+  --neu-shadow-inset: inset -6px -6px 12px var(--neu-shadow-light), inset 6px 6px 12px var(--neu-shadow-dark);
+  --neu-shadow-inset-sm: inset -3px -3px 6px var(--neu-shadow-light), inset 3px 3px 6px var(--neu-shadow-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --neu-bg: #2a2a32;
+    --neu-shadow-light: #383842;
+    --neu-shadow-dark: #1e1e24;
+    --neu-text: #ccc;
+    --neu-text-muted: #777;
+    --neu-accent: #8b96ff;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Thin neumorphic scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--neu-shadow-dark);
+  border-radius: 3px;
+}
